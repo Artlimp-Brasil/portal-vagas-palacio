@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PALÁCIO DAS FESTAS — Design System (Rose Neutral palette) */
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 340 60% 99%;            /* #FFF8FA */
+    --foreground: 330 7% 16%;             /* #2B2528 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 330 7% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 330 7% 16%;
+
+    /* Primary — elegant rose */
+    --primary: 337 53% 55%;               /* #C94F7C */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 337 65% 78%;          /* soft pink */
+    --primary-deep: 333 51% 37%;          /* #8F2F55 */
+
+    --secondary: 338 47% 95%;             /* #F8EEF2 */
+    --secondary-foreground: 333 51% 30%;
+
+    --muted: 338 47% 95%;
+    --muted-foreground: 327 6% 41%;       /* #6F6267 */
+
+    --accent: 338 70% 87%;                /* #F3C7D6 */
+    --accent-foreground: 333 51% 30%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 45% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 335 35% 87%;                /* #E8D4DC */
+    --input: 335 35% 87%;
+    --ring: 337 53% 55%;
+
+    --radius: 0.875rem;
+
+    /* Gradients & shadows */
+    --gradient-hero: linear-gradient(135deg, hsl(333 51% 22%) 0%, hsl(333 51% 37%) 50%, hsl(337 53% 55%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(338 47% 97%) 0%, hsl(340 60% 99%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(337 53% 55%), hsl(337 65% 72%));
+    --shadow-card: 0 1px 2px hsl(333 51% 20% / 0.04), 0 8px 24px -12px hsl(337 53% 45% / 0.12);
+    --shadow-elevated: 0 4px 12px hsl(333 51% 20% / 0.06), 0 24px 48px -16px hsl(337 53% 45% / 0.20);
+    --shadow-glow: 0 8px 32px -8px hsl(337 53% 55% / 0.40);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
