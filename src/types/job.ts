@@ -22,7 +22,9 @@ export interface Job {
   requirements: string[];
   differentials: string[];
   benefits: string[];
-  steps: string[];
+  steps: string[];  
+  perfil?: string[];
+  abilities?: string[];
   regions?: JobRegion[];
   isActive: boolean;
   compensation?: {
