@@ -30,7 +30,7 @@ const Home = () => {
         <section className="relative overflow-hidden bg-gradient-hero text-primary-foreground">
           <div className="absolute inset-0 opacity-25">
             <img
-              src={heroImg}
+              src={teamImg}
               alt=""
               className="w-full h-full object-cover"
               width={1920}
@@ -153,7 +153,7 @@ const Home = () => {
               <div className="absolute -inset-4 bg-gradient-primary opacity-20 blur-2xl rounded-3xl" />
               <img
                 src={heroImg}
-                alt="Centro de distribuição Palácio das Festas"
+                alt="Loja Palácio das Festas"
                 loading="lazy"
                 width={1920}
                 height={1080}
