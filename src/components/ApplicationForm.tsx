@@ -201,7 +201,7 @@ const ApplicationForm = ({ jobTitle }: ApplicationFormProps) => {
     }
   };
 
-  if (!success) {
+  if (success) {
     return (
       <div className="rounded-2xl border border-border bg-card p-8 shadow-elevated text-center animate-fade-up">
         <div className="mx-auto h-14 w-14 rounded-full bg-success/10 text-success flex items-center justify-center mb-4">
