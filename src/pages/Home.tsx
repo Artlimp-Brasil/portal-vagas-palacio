@@ -63,7 +63,7 @@ const Home = () => {
                   className="w-full sm:w-auto h-12 px-6 sm:px-8 bg-primary-foreground text-primary-deep hover:bg-primary-foreground/90 font-semibold"
                 >
                   <Link to="/vagas">
-                    Ver vagas disponíveis
+                    Ver lista de vagas
                     <ArrowRight className="ml-1 h-5 w-5" />
                   </Link>
                 </Button>

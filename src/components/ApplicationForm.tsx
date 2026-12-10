@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Upload, Send, Linkedin, Facebook, Instagram } from "lucide-react";
+import { CheckCircle2, Upload, Send, Instagram, Facebook, Linkedin } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -133,8 +134,8 @@ const ApplicationForm = ({ jobTitle }: ApplicationFormProps) => {
     const result = stepTwoSchema.safeParse({
       gender: form.gender,
       maritalStatus: form.maritalStatus,
-      birthDate: form.birthDate,
       experience: form.experience,
+      birthDate: form.birthDate,
       professionalJourney: form.professionalJourney,
       aboutYou: form.aboutYou,
     });
@@ -179,7 +180,7 @@ const ApplicationForm = ({ jobTitle }: ApplicationFormProps) => {
       );
 
       setSuccess(true);
-      toast.success("Candidatura enviada com sucesso!", {
+      toast.success("Candidatura enviada com sucesso!", { 
         style: {
           background: "#53a653",
           color: "#fff",
@@ -200,7 +201,7 @@ const ApplicationForm = ({ jobTitle }: ApplicationFormProps) => {
     }
   };
 
-  if (success) {
+  if (!success) {
     return (
       <div className="rounded-2xl border border-border bg-card p-8 shadow-elevated text-center animate-fade-up">
         <div className="mx-auto h-14 w-14 rounded-full bg-success/10 text-success flex items-center justify-center mb-4">
@@ -209,16 +210,25 @@ const ApplicationForm = ({ jobTitle }: ApplicationFormProps) => {
         <h3 className="font-display text-xl font-semibold">Candidatura enviada!</h3>
         <p className="mt-2 text-sm text-muted-foreground">
           Recebemos seus dados para a vaga <strong className="text-foreground">{jobTitle}</strong>.
-          Em breve nosso time entrará em contato.
         </p>
-        <div className="mt-6 flex flex-col items-center gap-3">
+        <div className="mt-5 space-y-3 rounded-xl border border-border border-l-4 border-l-success bg-muted/40 p-4 text-left text-sm text-muted-foreground">
+          <p>
+            Seu currículo foi cadastrado no nosso <strong className="text-foreground">banco de talentos</strong> e será
+            analisado tanto para esta vaga quanto para outras oportunidades compatíveis com o seu perfil —{" "}
+            <strong className="text-foreground">não é preciso se cadastrar novamente para outra posição</strong>.
+          </p>
+          <p>
+            Como nem todas as vagas listadas estão com processo seletivo aberto neste momento,
+            nosso RH entra em contato assim que houver uma oportunidade para você.
+          </p>
+        </div>
+        <div className="mt-6 flex flex-col items-center gap-3 border-t border-border pt-6">
           <p className="text-sm text-muted-foreground text-center">
             Quer acompanhar novas vagas e novidades da empresa?
             <br />
             Siga a gente nas redes sociais:
           </p>
-
-          <div className="flex items-center gap-4">
+         <div className="flex items-center gap-4">
             <a
               href="https://www.instagram.com/palacio_das_festas/"
               target="_blank"
@@ -247,13 +257,14 @@ const ApplicationForm = ({ jobTitle }: ApplicationFormProps) => {
             </a>
           </div>
         </div>
-        <Button
-          variant="outline"
-          className="mt-6"
-          onClick={() => { setSuccess(false); setForm(initialState); }}
-        >
-          Enviar outra candidatura
+        <Button asChild variant="outline" className="mt-6">
+          <Link to="/vagas">Ver outras vagas</Link>
         </Button>
+        <p className="mt-6 text-xs text-muted-foreground">
+          Mantemos seu currículo em nosso banco de talentos por 12 meses.
+          Para solicitar a exclusão dos seus dados, escreva para{" "}
+          <a href="mailto:rh@palaciodasfestas.com.br" className="underline">rh@palaciodasfestas.com.br</a>.
+        </p>
       </div>
     );
   }
